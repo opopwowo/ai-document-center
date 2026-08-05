@@ -1,0 +1,54 @@
+# ── Miscellaneous ──
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# ── IDE ──
+*.iml
+*.ipr
+*.iws
+.idea/
+#.vscode/            # 若要共用 launch/tasks 設定可解除註解保留
+
+# ── Flutter / Dart / Pub ──
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+# 注意：pubspec.lock 為「App」需版控，故不忽略
+
+# ── Symbolication / Obfuscation ──
+app.*.symbols
+app.*.map.json
+
+# ── Android build artifacts ──
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# ── 簽章金鑰（絕不進版控）──
+**/android/key.properties
+*.jks
+*.keystore
+**/ios/**/*.p12
+**/ios/**/*.mobileprovision
+
+# ── 機密 / 本機環境（資料安全）──
+.env
+*.env
+**/lib/**/secrets.dart
+**/lib/**/*.secret.dart
+
+# ── 測試覆蓋率 ──
+coverage/
