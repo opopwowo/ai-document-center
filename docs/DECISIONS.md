@@ -4,9 +4,10 @@
 1. **掃描引擎**：`google_mlkit_document_scanner`（Android，Google 官方維護，內建偵測／裁切／透視／增強）
    ＋ iOS 後續以 **VisionKit** 實作同一 `DocumentScannerService` 介面。理由：原生品質＋速度＋官方長期維護。
 2. **`camera` 套件 V1 不引入**：掃描器自帶擷取 UI；待做品牌化自訂擷取＋即時邊緣偵測再加。
-3. **狀態管理／DI**：Riverpod + `riverpod_generator`（與 freezed/build_runner 一致的 codegen、編譯期安全）。
+3. **狀態管理／DI**：Riverpod（**手寫 provider**，不使用 codegen；原因見第 6 點）。
 4. **本機儲存**：V1 **Hive CE**（歷史／設定）；V3 全文搜尋時評估 **drift(SQLite FTS5)**，Repository 隔離、遷移可控。
-5. **最低版本**：Android minSdk 24 · iOS 13。路由 go_router；模型 freezed + json_serializable；日誌 logger。
+5. **最低版本**：Android minSdk 24 · iOS 13。路由 go_router；日誌 logger。
+6. **Codegen（2026-08-06 調整；root cause：Flutter 3.44.8 領先生態）**：freezed／riverpod_generator 的 stable 版尚未支援 analyzer 13，只剩預release（freezed `4.0.0-dev.3`），違反「不得實驗性」原則。故 **M1 採零 codegen**：手寫不可變 model（`copyWith`／`==`／`toJson`／`fromJson`）＋手寫 Riverpod provider；Hive 存 JSON Map。**待 freezed 4 正式版釋出再導入 freezed + json_serializable + build_runner**（屆時為機械式重構）。移除：freezed、json_serializable、build_runner、riverpod_annotation/generator、custom_lint、riverpod_lint、hive_ce_generator。
 
 ## B. Decision Board — ✅ 已全部同意（2026-08-06）
 **解析結果**：
