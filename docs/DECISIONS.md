@@ -8,7 +8,15 @@
 4. **本機儲存**：V1 **Hive CE**（歷史／設定）；V3 全文搜尋時評估 **drift(SQLite FTS5)**，Repository 隔離、遷移可控。
 5. **最低版本**：Android minSdk 24 · iOS 13。路由 go_router；模型 freezed + json_serializable；日誌 logger。
 
-## B. Decision Board（待使用者一次回覆）
+## B. Decision Board — ✅ 已全部同意（2026-08-06）
+**解析結果**：
+- **D1**：先用工作名「AI Document Center」；applicationId/bundleId＝`cc.lovecat.docscan`（上架前可再改名，含 icon/splash/store 名）。
+- **D2**：V1(MVP) 含 OCR（掃描→修圖→OCR→編輯/複製/分享→存相簿→本機歷史）。
+- **D3**：V1 免費；架構預留 freemium（雲端同步／AI 助手／無限歷史／批次＝未來 Pro）。
+- **D4**：裝置端優先、V1 無廣告無追蹤；加 **Sentry 匿名當機回報**；雲端功能 opt-in。
+- **D5**：接近可發布再開帳號（Play US$25、Apple US$99/年、iOS 需 Mac/Codemagic）。
+
+_原始選項與建議如下表保留：_
 | # | 決策 | 選項 | Tech Lead 建議 |
 |---|------|------|----------------|
 | **D1** | App 正式名稱 & applicationId/bundleId | 你命名 | 名稱＝___；ID＝`cc.lovecat.docscan`（沿用你的網域）。想衝進度可先用工作名，日後上架前我再改 |
