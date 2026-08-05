@@ -2,6 +2,8 @@
 
 > 專案主文件（總覽）。深入細節見 `docs/REQUIREMENTS.md`、`docs/ARCHITECTURE.md`、`docs/ROADMAP.md`、
 > `docs/DECISIONS.md`、`CLAUDE.md`。
+>
+> ⭐ 最高優先：[`PRODUCT-CONSTITUTION.md`](PRODUCT-CONSTITUTION.md)（產品憲章，衝突以其為準）。
 
 ## 1. 專案狀態
 - 階段：**V0 地基完成** → 等 Decision Board 回覆後啟動 **Milestone 1**

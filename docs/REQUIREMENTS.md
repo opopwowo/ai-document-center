@@ -2,6 +2,8 @@
 
 本檔為功能契約，忠實記錄使用者需求，並標注**工程界線**（哪些是原生引擎能做、哪些延後）。
 
+> ⭐ 最高優先：[`PRODUCT-CONSTITUTION.md`](PRODUCT-CONSTITUTION.md)（產品憲章）優先於本檔；衝突以憲章為準。
+
 ## 設計理念
 - 遵循 **Apple HIG + Google Material 3**，參考 **Notion / Google Photos / LINE** 的體感。
 - 介面：**極簡、乾淨、流暢、大量留白、高級感**。

@@ -2,6 +2,8 @@
 
 > 企業級 AI 文件中心 — 拍一張照片，AI 自動修圖、命名、分類、同步。
 > 跨平台（iOS + Android，Flutter），目標正式上架 **App Store** 與 **Google Play**。
+>
+> ⭐ **最高優先：[`docs/PRODUCT-CONSTITUTION.md`](docs/PRODUCT-CONSTITUTION.md)（產品憲章）** — 優先權高於一切，衝突以其為準。
 
 這不是掃描器 App，而是「第二核心系統」：未來管理貓咪文件、法院文件、契約、收據、身分證、
 健保卡、醫療文件、發票、行銷素材等所有重要文件。
