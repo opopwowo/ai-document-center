@@ -11,3 +11,7 @@
 *.jar   binary
 *.keystore binary
 *.jks   binary
+# 自我託管的 OCR 資產（Tesseract 語言模型／WASM）——務必以二進位處理，避免行尾轉換損毀
+*.traineddata binary
+*.wasm  binary
+*.wasm.js -text

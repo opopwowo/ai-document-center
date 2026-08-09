@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/documents/presentation/document_detail_page.dart';
 import '../../features/home/presentation/home_page.dart';
 import '../../features/scan/presentation/scan_preview_page.dart';
 import 'app_routes.dart';
@@ -18,6 +19,11 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.scanPreview,
         builder: (context, state) => const ScanPreviewPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.document,
+        builder: (context, state) =>
+            DocumentDetailPage(documentId: state.pathParameters['id']!),
       ),
     ],
   );

@@ -4,5 +4,11 @@ abstract final class AppRoutes {
 
   static const String home = '/';
   static const String scanPreview = '/scan/preview';
-  // 後續里程碑：documentCenter、categories、favorites、settings
+
+  /// 文件詳情（帶 id 參數）。
+  static const String document = '/document/:id';
+
+  /// 產生文件詳情實際路徑。
+  static String documentPath(String id) => '/document/$id';
+  // 後續里程碑：categories、favorites、settings
 }

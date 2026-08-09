@@ -1,12 +1,14 @@
 {
-    "name": "docscan",
-    "short_name": "docscan",
+    "name": "文件中心",
+    "short_name": "文件中心",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FBFBFD",
+    "theme_color": "#3D5AF1",
+    "description": "拍一張照片，於裝置本機用免費 OCR 自動辨識文字（繁中＋英數），離線可用、圖片不上傳。",
     "orientation": "portrait-primary",
+    "lang": "zh-Hant",
+    "dir": "ltr",
     "prefer_related_applications": false,
     "icons": [
         {

@@ -41,6 +41,10 @@ dependencies:
   hive_ce_flutter: ^2.3.4
   path_provider: ^2.1.6
   image_picker: ^1.2.3
+  # 影像最佳化（EXIF 旋轉、壓縮、灰階/對比增強）—— 純 Dart、跨平台。
+  image: ^4.5.4
+  # Web DOM 互通（自製手勢安全的相機/相簿擷取 input）。
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:

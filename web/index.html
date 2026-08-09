@@ -1,46 +1,34 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 <head>
   <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
+    base href 由 `flutter build web --base-href` 注入；
+    GitHub Pages 專案站台請用 `/ai-document-center/`（部署腳本已設定）。
   -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="文件中心 — 拍一張照片，於裝置本機用免費 OCR 自動辨識文字（繁中＋英數），離線可用、圖片不上傳。">
 
-  <!-- iOS meta tags & icons -->
+  <!-- iOS：可加入主畫面、全螢幕、狀態列 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="docscan">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="文件中心">
+  <meta name="theme-color" content="#3D5AF1">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>docscan</title>
+  <title>文件中心</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- 本機 OCR 橋接（Tesseract.js；lazy 載入，圖片不上傳第三方） -->
+  <script src="ocr.js" defer></script>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

@@ -11,9 +11,19 @@
 ---
 
 ## 目前狀態
-- **階段**：`V0 — 專案地基建置中`（尚未產生 Flutter 骨架，等環境安裝完成後 `flutter create`）
-- **平台策略**：Android 先行開發／實機測試（Windows 環境方便），程式碼 100% 跨平台，
-  iOS 於 Mac／雲端（Codemagic）編譯與測試最佳化。
+- **階段**：`V1 MVP（Web）已完成` — 掃描 → 影像最佳化 → **免費本機 OCR（Tesseract.js 繁中+英數）**
+  → 可編輯/複製/重新辨識 → 存本機文件庫（IndexedDB）→ 重開仍在。
+- **平台策略**：程式碼 100% 跨平台；Web 先行上線並實測（iPhone Safari），
+  原生（Android/iOS）掃描與 OCR 於後續里程碑接 ML Kit / VisionKit。
+- **驗證**：`flutter analyze` 0 警告、`flutter test` 全綠、真實 Chromium 端對端測試通過
+  （見 [`docs/checklists/scan-ocr.md`](docs/checklists/scan-ocr.md)）。
+
+## 部署（GitHub Pages）
+推送到 `main` 由 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 自動建置並部署到 `gh-pages`：
+```bash
+flutter build web --release --base-href /ai-document-center/ --no-web-resources-cdn
+```
+`--no-web-resources-cdn` 讓 CanvasKit 由自家網站提供（不依賴 gstatic、可離線、對台灣/中國更穩）。
 
 ## 版本藍圖（詳見 [`docs/ROADMAP.md`](docs/ROADMAP.md)）
 | 版本 | 範圍 |

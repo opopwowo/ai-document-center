@@ -1,9 +1,11 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../domain/image_capture_service.dart';
 
-/// 以 image_picker 實作的跨平台影像擷取（iOS／Android／Web 皆支援）。
+/// 以 image_picker 實作的**原生**（Android／iOS／桌機）影像擷取。
+///
+/// Web 不走這裡：web 改用 [WebImageCaptureService]（見 `image_capture_service_factory.dart`
+/// 的條件匯入），以確保 file input 的 click() 落在 iOS Safari 的使用者手勢內、正常開啟相機/相簿。
 class ImagePickerCaptureService implements ImageCaptureService {
   ImagePickerCaptureService([ImagePicker? picker])
       : _picker = picker ?? ImagePicker();
@@ -23,8 +25,3 @@ class ImagePickerCaptureService implements ImageCaptureService {
     return CapturedImage(bytes: bytes, name: file.name);
   }
 }
-
-/// 影像擷取服務的 DI 提供者（手寫 provider，不使用 codegen）。
-final imageCaptureServiceProvider = Provider<ImageCaptureService>(
-  (ref) => ImagePickerCaptureService(),
-);

@@ -1,0 +1,50 @@
+name: Deploy Web to GitHub Pages
+
+# 推送到 main（或手動觸發）即建置 Flutter Web 並部署到 gh-pages 分支。
+# 關鍵旗標：
+#   --base-href /ai-document-center/   → GitHub Pages 專案站台子路徑
+#   --no-web-resources-cdn             → CanvasKit 由自家網站提供（不依賴 gstatic、可離線、對台灣/中國更穩）
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # 部署到 gh-pages 分支需要
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.9
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Build web
+        run: flutter build web --release --base-href /ai-document-center/ --no-web-resources-cdn
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web
+          publish_branch: gh-pages
