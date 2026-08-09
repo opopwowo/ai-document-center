@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/home/presentation/home_page.dart';
+import '../../features/scan/presentation/scan_preview_page.dart';
 import 'app_routes.dart';
 
 /// 全域路由（go_router）。以 Riverpod Provider 提供，便於測試與相依注入。
@@ -13,6 +14,10 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.home,
         builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.scanPreview,
+        builder: (context, state) => const ScanPreviewPage(),
       ),
     ],
   );

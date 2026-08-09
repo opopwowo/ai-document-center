@@ -3,5 +3,6 @@ abstract final class AppRoutes {
   AppRoutes._();
 
   static const String home = '/';
-  // 後續里程碑：scan、documentCenter、categories、favorites、settings
+  static const String scanPreview = '/scan/preview';
+  // 後續里程碑：documentCenter、categories、favorites、settings
 }
